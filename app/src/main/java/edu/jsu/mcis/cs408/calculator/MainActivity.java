@@ -5,7 +5,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.ConstraintSet;
 
 import android.os.Bundle;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -22,7 +21,7 @@ public class MainActivity extends AppCompatActivity {
     private final int BUTTON_ROWS = 4;
     // Constants used for attributes
     private final int BUTTON_TEXT_SIZE = 24;
-    private final int DISPLAY_TEXT_SIZE = 24;
+    private final int DISPLAY_TEXT_SIZE = 48;
     private final int BUTTON_LEFT_CONSTRAINT_MARGIN = 8;
     private final int BUTTON_TOP_CONSTRAINT_MARGIN = 8;
 
@@ -61,9 +60,11 @@ public class MainActivity extends AppCompatActivity {
         layout.addView(display);
 
         // add constraints to our display
-        set.connect(displayID, ConstraintSet.TOP, ConstraintSet.PARENT_ID, ConstraintSet.TOP, 0);
-        set.connect(displayID, ConstraintSet.LEFT, ConstraintSet.PARENT_ID, ConstraintSet.RIGHT, 0);
-        set.connect(displayID, ConstraintSet.RIGHT, ConstraintSet.PARENT_ID, ConstraintSet.LEFT, 0);
+        set.constrainWidth(displayID, ConstraintSet.MATCH_CONSTRAINT);
+        set.constrainHeight(displayID, ConstraintSet.WRAP_CONTENT);
+        set.connect(displayID, ConstraintSet.TOP, northID, ConstraintSet.BOTTOM, 0);
+        set.connect(displayID, ConstraintSet.LEFT, westID, ConstraintSet.RIGHT, 0);
+        set.connect(displayID, ConstraintSet.RIGHT, eastID, ConstraintSet.LEFT, 0);
 
         // Get references to our string-array resources for our buttons' names and faces
         String [] names = getResources().getStringArray(R.array.btn_names);
